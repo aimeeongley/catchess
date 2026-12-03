@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat Chess</title>
+<meta name="description" content="A perfectly good game of chess, ruined by a cat.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cat Chess">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Cat <span>Chess</span></div>
+  <div class="tagline">A perfectly good game of chess, ruined by a cat.</div>
+  <button type="button" class="status-label" id="statusLabel" aria-haspopup="dialog" aria-expanded="false" title="Change difficulty and chaos"></button>
+</header>
+
+<main class="stage">
+  <div class="board-shell" id="boardShell">
+    <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+    <div class="layer" id="layer"></div>
+    <div class="banner" id="banner" role="status" hidden></div>
+  </div>
+
+  <section class="ginger" aria-label="Ginger">
+    <button type="button" class="avatar" id="avatar" aria-label="Show what Ginger said"></button>
+    <div class="bubble" id="bubble" aria-live="polite">
+      <button type="button" class="close" id="bubbleClose" aria-label="Hide Ginger's message">×</button>
+      <div id="bubbleBody"></div>
+    </div>
+    <div class="actions" id="actions">
+      <button type="button" class="btn primary" id="hintBtn">💡 Hint</button>
+      <button type="button" class="btn" id="undoBtn">Take back</button>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="menuScrim" hidden>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="menu-head">
+      <h2 id="menuTitle">Settings</h2>
+      <button type="button" class="close" id="menuClose" aria-label="Close settings">×</button>
+    </div>
+
+    <section>
+      <h3>Difficulty</h3>
+      <div class="levels" role="group" aria-label="Difficulty">
+        <button type="button" class="level" id="lvlKitten" aria-pressed="true"><b>Kitten (Beginner)</b><span>Ginger teaches you. No chaos.</span></button>
+        <button type="button" class="level" id="lvlHouse" aria-pressed="false"><b>House Cat (Intermediate)</b><span>A solid opponent. Hints when you ask.</span></button>
+        <button type="button" class="level" id="lvlFluff" aria-pressed="false"><b>Fluff Master (Advanced)</b><span>Thinks up to 6 moves ahead. Tough to beat.</span></button>
+      </div>
+      <p class="note">Changing difficulty starts a new game.</p>
+    </section>
+
+    <section id="chaosSection" hidden>
+      <h3>Chaos</h3>
+      <label class="toggle" for="chaosToggle"><input type="checkbox" id="chaosToggle" checked><span>Chaos ON: Ginger can mess with the pieces</span></label>
+      <p class="note">When chaos is off, Ginger still wanders around the board, but he leaves the pieces alone.</p>
+    </section>
+
+    <section>
+      <h3>Help</h3>
+      <div id="helpKitten">
+        <label class="toggle" for="pawToggle"><input type="checkbox" id="pawToggle" checked><span>Paw prints and highlighted pieces</span></label>
+        <label class="toggle" for="ideasToggle"><input type="checkbox" id="ideasToggle" checked><span>Ginger's ideas every turn</span></label>
+      </div>
+      <div id="helpOther" hidden>
+        <label class="toggle" for="legalToggle"><input type="checkbox" id="legalToggle"><span>Show legal moves when I pick a piece</span></label>
+        <label class="toggle" for="hintsToggle"><input type="checkbox" id="hintsToggle"><span>Show the Hint button</span></label>
+      </div>
+    </section>
+
+    <div class="menu-foot">
+      <button type="button" class="btn primary" id="newGameBtn">New game</button>
+    </div>
+    <p class="note" id="menuWait" hidden>Wait for the computer to finish its move first.</p>
+
+    <section>
+      <h3>Problem log</h3>
+      <p class="note" id="problemNote">No problems recorded.</p>
+      <div class="menu-foot">
+        <button type="button" class="btn" id="copyLog" hidden>Copy problem log</button>
+        <button type="button" class="btn" id="clearLog" hidden>Clear</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- The order matters: the chess rules first, then the helpers, then the game itself. -->
+<script src="lib/chess.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/chaos.js"></script>
+<script src="js/app.js"></script>
+<!-- Installing and offline play (only works once the game is on a website). -->
+<script src="js/pwa.js"></script>
+</body>
+</html>
